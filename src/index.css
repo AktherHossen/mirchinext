@@ -1,0 +1,169 @@
+@import "react-day-picker/dist/style.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 142 10% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 142 10% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 142 10% 20%;
+
+    /* Fresh emerald green for grocery theme */
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Warm orange accent for CTAs */
+    --secondary: 25 95% 53%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Light gray backgrounds */
+    --muted: 142 10% 96%;
+    --muted-foreground: 142 10% 45%;
+
+    /* Soft yellow for deals/badges */
+    --accent: 48 96% 88%;
+    --accent-foreground: 142 10% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 142 10% 90%;
+    --input: 142 10% 90%;
+    --ring: 142 76% 36%;
+
+    --radius: 0.5rem;
+    
+    /* Custom grocery theme colors */
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+    --info: 199 89% 48%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 70% 45%));
+    --gradient-secondary: linear-gradient(135deg, hsl(25 95% 53%), hsl(25 90% 60%));
+    --gradient-hero: linear-gradient(135deg, hsl(142 76% 36% / 0.05), hsl(25 95% 53% / 0.05));
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(142 10% 20% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(142 10% 20% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(142 10% 20% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(142 10% 20% / 0.1);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 142 10% 10%;
+    --foreground: 0 0% 98%;
+
+    --card: 142 10% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 142 10% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 25 95% 53%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 142 10% 15%;
+    --muted-foreground: 142 10% 65%;
+
+    --accent: 48 96% 88%;
+    --accent-foreground: 142 10% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 142 10% 20%;
+    --input: 142 10% 20%;
+    --ring: 142 76% 36%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Hide Stripe branding button - Global styles */
+/* Hide all Stripe branding links and buttons */
+a[href*="stripe.com"],
+button[aria-label*="Stripe"],
+[data-testid*="stripe"],
+[class*="stripe-button"],
+[id*="stripe-button"],
+.stripe-powered-by,
+#stripe-powered-by,
+[aria-label*="Stripe"],
+[title*="Stripe"][title*="Powered"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: fixed !important;
+  left: -9999px !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  z-index: -9999 !important;
+}
+
+/* Hide Stripe branding iframes (but keep payment element iframes) */
+iframe[src*="stripe.com"]:not([src*="js.stripe.com/v3"]):not([src*="hooks.stripe.com"]):not([src*="elements.stripe.com"]) {
+  display: none !important;
+}
+
+/* Specifically target the "stripe >" button in bottom right */
+body > a[href*="stripe.com"],
+body > button:has-text("stripe"),
+div[style*="position: fixed"][style*="bottom"] a[href*="stripe.com"],
+div[style*="position: fixed"][style*="right"] a[href*="stripe.com"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
